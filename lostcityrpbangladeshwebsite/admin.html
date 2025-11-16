@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - LostCity RP</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Admin-specific styles */
+        .admin-dashboard {
+            padding: 10rem 5% 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            z-index: 1;
+            position: relative;
+        }
+        .orders-table th, .orders-table td {
+            border: 1px solid rgba(66, 135, 245, 0.3);
+        }
+        .approve-btn {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, #4287f5 0%, #00d4ff 100%);
+            color: #fff;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .approve-btn:hover {
+            transform: scale(1.05);
+        }
+        .approve-btn.approved {
+            background: #28a745;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="particles" id="particles"></div>
+
+    <section class="admin-dashboard">
+        <h2 class="section-title">ADMIN DASHBOARD</h2>
+        <table class="orders-table">
+            <thead>
+                <tr><th>Order ID</th><th>User</th><th>Contact</th><th>Citizen ID</th><th>Items</th><th>PayPal ID</th><th>Redeem Code</th><th>Status</th></tr>
+            </thead>
+            <tbody id="orders-tbody">
+                <!-- Orders will be injected here -->
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Admin Confirmation Modal -->
+    <div class="admin-confirm-modal-overlay">
+        <div class="admin-confirm-modal">
+            <div class="admin-confirm-header">
+                <h3>Confirm Order Approval</h3>
+                <button class="admin-confirm-close-btn">&times;</button>
+            </div>
+            <div class="admin-confirm-content">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+            <div class="admin-confirm-footer">
+                <button class="admin-cancel-btn">Cancel</button>
+                <button class="admin-confirm-btn">Confirm Approval</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

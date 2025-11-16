@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - LostCity RP Bangladesh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">LostCity RP</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#journey">Journey</a></li>
+                <li><a href="index.html#gallery">Gallery</a></li>
+                <li><a href="index.html#staff">Staff</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="index.html#community">Community</a></li>
+                <li class="admin-link" style="display: none;"><a href="admin.html">Admin</a></li>
+            </ul>
+            <a href="https://discord.com/api/oauth2/authorize?client_id=884086883724955719&redirect_uri=https%3A%2F%2Flostcityrp.unaux.com%2Findex.html&response_type=token&scope=identify" class="nav-discord-button">
+                <span class="discord-logo-nav"></span> Login with Discord
+            </a>
+            <div class="user-profile">
+                <img src="" alt="User Avatar" class="user-avatar">
+                <span class="user-name"></span>
+                <button class="logout-button">Logout</button>
+            </div>
+            <div class="cart-icon-wrapper">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.9 2 1.99 2 2-.9 2-2-.9-2-2-2z'/%3E%3C/svg%3E" alt="Cart" class="cart-icon">
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Section -->
+    <section class="shop-section" id="shop">
+        <h2 class="section-title">OUR SHOP</h2>
+        <div class="shop-grid">
+            <div class="shop-item">
+                <div class="shop-item-placeholder">💎</div>
+                <h3 class="shop-item-name">Starter Pack</h3>
+                <p class="shop-item-price" data-price="10.00">$10.00</p>
+                <a href="#" class="shop-buy-button" data-id="starter-pack" data-name="Starter Pack">Add to Cart</a>
+            </div>
+            <div class="shop-item">
+                <div class="shop-item-placeholder">🚗</div>
+                <h3 class="shop-item-name">Custom Vehicle</h3>
+                <p class="shop-item-price" data-price="25.00">$25.00</p>
+                <a href="#" class="shop-buy-button" data-id="custom-vehicle" data-name="Custom Vehicle">Add to Cart</a>
+            </div>
+            <div class="shop-item">
+                <div class="shop-item-placeholder">💰</div>
+                <h3 class="shop-item-name">Cash Bundle</h3>
+                <p class="shop-item-price" data-price="15.00">$15.00</p>
+                <a href="#" class="shop-buy-button" data-id="cash-bundle" data-name="Cash Bundle">Add to Cart</a>
+            </div>
+            <div class="shop-item">
+                <div class="shop-item-placeholder">🏠</div>
+                <h3 class="shop-item-name">Custom Property</h3>
+                <p class="shop-item-price" data-price="50.00">$50.00</p>
+                <a href="#" class="shop-buy-button" data-id="custom-property" data-name="Custom Property">Add to Cart</a>
+            </div>
+            <div class="shop-item">
+                <div class="shop-item-placeholder">👕</div>
+                <h3 class="shop-item-name">Exclusive Clothing Pack</h3>
+                <p class="shop-item-price" data-price="12.00">$12.00</p>
+                <a href="#" class="shop-buy-button" data-id="clothing-pack" data-name="Exclusive Clothing Pack">Add to Cart</a>
+            </div>
+            <div class="shop-item">
+                <div class="shop-item-placeholder">✨</div>
+                <h3 class="shop-item-name">VIP Membership</h3>
+                <p class="shop-item-price" data-price="30.00">$30.00 / month</p>
+                <a href="#" class="shop-buy-button" data-id="vip-membership" data-name="VIP Membership">Add to Cart</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal-overlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart-btn">&times;</button>
+            </div>
+            <div class="cart-items">
+                <!-- Cart items will be injected here by JavaScript -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total:</strong> <span id="cart-total-price">$0.00</span>
+                </div>
+                <div class="cart-checkout">
+                    <input type="text" id="first-name-input" placeholder="First Name">
+                    <input type="text" id="last-name-input" placeholder="Last Name">
+                    <input type="email" id="email-input" placeholder="Email Address">
+                    <input type="text" id="citizen-id-input" placeholder="FiveM Citizen ID">
+                    <input type="text" id="paypal-id-input" placeholder="Enter PayPal Transaction ID">
+                    <button class="checkout-btn">Submit Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Orders Section -->
+    <section class="my-orders-section" id="my-orders">
+        <h2 class="section-title">MY ORDERS</h2>
+        <div class="orders-container">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="my-orders-tbody">
+                    <!-- User's orders will be injected here -->
+                </tbody>
+            </table>
+            <p class="no-orders-message" style="display: none; text-align: center; margin-top: 2rem;">You have not placed any orders yet.</p>
+        </div>
+    </section>
+
+    <!-- Order Details Modal -->
+    <div class="order-details-modal-overlay">
+        <div class="order-details-modal">
+            <div class="order-details-header">
+                <h2>Order Details</h2>
+                <button class="close-order-details-btn">&times;</button>
+            </div>
+            <div class="order-details-content">
+                <h3 id="order-details-id"></h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <span>Pending</span>
+                        <span>Approved</span>
+                        <span>Code Sent</span>
+                    </div>
+                </div>
+                <div id="order-details-items"></div>
+                <div id="order-redeem-code-wrapper" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="community">
+        <div class="footer-content">
+            <h3>Join LostCity RP Bangladesh</h3>
+            <p>Experience authentic Bengali roleplay in the most immersive FiveM server</p>
+            <div class="social-links">
+                <a href="#">Discord</a>
+                <a href="#">Facebook</a>
+                <a href="#">YouTube</a>
+                <a href="#">Instagram</a>
+            </div>
+            <p>&copy; 2025 LostCity RP Bangladesh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
